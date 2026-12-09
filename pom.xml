@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.valdirsantos714.bff</groupId>
 	<artifactId>comentarios</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>0.0.2</version>
 	<name>BFF Comentarios</name>
 	<description>Backend for frontend para serviços de comentários bíblicos.</description>
 	<url/>
