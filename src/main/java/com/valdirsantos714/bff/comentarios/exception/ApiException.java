@@ -19,6 +19,12 @@ public class ApiException extends RuntimeException {
         this.status = status;
     }
 
+    public ApiException(ErrorCode errorCode, HttpStatus status, String detail, Throwable cause) {
+        super(detail, cause);
+        this.errorCode = errorCode;
+        this.status = status;
+    }
+
     public ErrorCode getErrorCode() {
         return errorCode;
     }

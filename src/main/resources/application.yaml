@@ -38,7 +38,13 @@ feign:
         connect-timeout: ${FEIGN_CONNECT_TIMEOUT:5000}
         read-timeout: ${FEIGN_READ_TIMEOUT:10000}
 
+clients:
+  srv-comentarios:
+    name: srv-comentarios-biblia-client
+    url: ${SRV_COMENTARIOS_BIBLIA_URL:http://localhost:8081}
+
 logging:
   level:
     com.valdirsantos714.bff.comentarios: ${APP_LOG_LEVEL:INFO}
-    feign: ${FEIGN_LOG_LEVEL:DEBUG}
+    com.valdirsantos714.bff.comentarios.client: ${FEIGN_LOG_LEVEL:DEBUG}
+    feign.Logger: ${FEIGN_LOG_LEVEL:DEBUG}
