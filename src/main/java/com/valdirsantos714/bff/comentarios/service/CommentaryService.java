@@ -6,6 +6,7 @@ import com.valdirsantos714.bff.comentarios.exception.ErrorCode;
 import com.valdirsantos714.bff.comentarios.exception.FeignIntegrationException;
 import com.valdirsantos714.bff.comentarios.mapper.CommentaryMapper;
 import feign.FeignException;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -13,10 +14,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Slf4j
 @Service
 public class CommentaryService {
-
-    private static final Logger log = LoggerFactory.getLogger(CommentaryService.class);
 
     private final CommentaryClient feignClient;
     private final CommentaryMapper mapper;
@@ -35,8 +35,7 @@ public class CommentaryService {
                     "Erro ao buscar comentários (book={}, chapter={}, author={})",
                     book,
                     chapter,
-                    author,
-                    ex
+                    author
             );
             String message = ex.status() == 404
                     ? ErrorCode.BFF_COMENTARIOS_007.getMessage()

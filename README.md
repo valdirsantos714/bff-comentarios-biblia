@@ -12,14 +12,14 @@ Backend for frontend responsável por orquestrar consultas de comentários bíbl
 - Tratamento padronizado de erros de requisição e integração.
 - Documentação dos endpoints e modelos com OpenAPI/Swagger.
 - Endpoints de monitoramento fornecidos pelo Spring Boot Actuator.
-- Testes unitários de controllers, mappers e services com JUnit 5 e Mockito.
+- Testes unitários de clients, controllers, mappers e services com JUnit 5 e Mockito.
 
 ## Tecnologias utilizadas
 
-- Java 17
+- Java 25
 - Spring Boot 4.2.0
 - Spring Web MVC
-- Spring Cloud OpenFeign
+- Spring Cloud OpenFeign 2026.0.0
 - MapStruct 1.6.3
 - Lombok
 - SpringDoc OpenAPI / Swagger UI
@@ -48,7 +48,7 @@ https://github.com/valdirsantos714/srv-comentarios-biblia
 O endpoint externo utilizado pelo BFF é:
 
 ```text
-GET /api/commentaries?book={livro}&chapter={capitulo}&author={autor}
+GET /srv-comentarios-biblia/api/commentaries?book={livro}&chapter={capitulo}&author={autor}
 ```
 
 ## Estrutura principal
@@ -124,18 +124,18 @@ Os erros são retornados no formato padronizado:
 
 O BFF utiliza as seguintes variáveis de ambiente:
 
-| Variável | Padrão | Descrição |
-|---|---|---|
-| `SERVER_PORT` | `8080` | Porta da aplicação BFF. |
-| `APP_NAME` | `BFF-COMENTARIOS-BIBLIA` | Nome da aplicação. |
-| `OPENAPI_TITLE` | `BFF Comentarios` | Título da documentação OpenAPI. |
-| `OPENAPI_DESCRIPTION` | `Backend for frontend para serviços de comentários bíblicos.` | Descrição da API. |
-| `OPENAPI_VERSION` | `1.0.0` | Versão da documentação. |
-| `SRV_COMENTARIOS_BIBLIA_URL` | `http://localhost:8081` | URL do [SRV Comentários da Bíblia](https://github.com/valdirsantos714/srv-comentarios-biblia). |
-| `FEIGN_CONNECT_TIMEOUT` | `5000` | Timeout de conexão em milissegundos. |
-| `FEIGN_READ_TIMEOUT` | `10000` | Timeout de leitura em milissegundos. |
-| `APP_LOG_LEVEL` | `INFO` | Nivel de log da aplicação. |
-| `FEIGN_LOG_LEVEL` | `DEBUG` | Nivel de log do cliente Feign. |
+| Variável | Padrão | Descrição                                                                                            |
+|---|---|------------------------------------------------------------------------------------------------------|
+| `SERVER_PORT` | `8080` | Porta da aplicação BFF.                                                                              |
+| `APP_NAME` | `BFF-COMENTARIOS-BIBLIA` | Nome da aplicação.                                                                                   |
+| `OPENAPI_TITLE` | `BFF Comentarios` | Título da documentação OpenAPI.                                                                      |
+| `OPENAPI_DESCRIPTION` | `Backend for frontend para serviços de comentários bíblicos.` | Descrição da API.                                                                                    |
+| `OPENAPI_VERSION` | `1.0.0` | Versão da documentação.                                                                              |
+| `SRV_COMENTARIOS_BIBLIA_URL` | `http://localhost:8081` | URL base do [SRV Comentários da Bíblia](https://github.com/valdirsantos714/srv-comentarios-biblia).  |
+| `FEIGN_CONNECT_TIMEOUT` | `5000` | Timeout de conexão em milissegundos.                                                                 |
+| `FEIGN_READ_TIMEOUT` | `10000` | Timeout de leitura em milissegundos.                                                                 |
+| `APP_LOG_LEVEL` | `INFO` | Nivel de log da aplicação.                                                                           |
+| `FEIGN_LOG_LEVEL` | `DEBUG` | Nivel de log do cliente Feign.                                                                       |
 
 Exemplo no Windows PowerShell:
 
@@ -148,18 +148,12 @@ $env:SERVER_PORT="8080"
 
 Pré-requisitos:
 
-- JDK 17
+- JDK 25
 - Maven
 - [SRV Comentários da Bíblia](https://github.com/valdirsantos714/srv-comentarios-biblia) em execução
 
 ```powershell
 mvn spring-boot:run
-```
-
-## Executando os testes
-
-```powershell
-mvn test
 ```
 
 ## Executando com Docker

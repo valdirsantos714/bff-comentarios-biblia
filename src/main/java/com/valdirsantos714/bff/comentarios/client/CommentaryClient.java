@@ -15,7 +15,7 @@ import java.util.List;
 )
 public interface CommentaryClient {
 
-    @GetMapping("/api/commentaries")
+    @GetMapping("/srv-comentarios-biblia/api/commentaries")
     List<CommentaryClientResponse> getCommentaries(
             @RequestParam("book") String book,
             @RequestParam("chapter") Integer chapter,
